@@ -24,6 +24,9 @@ public class Hash
 	// Number of active records in the hash table
 	private int count;
 	
+	// Type of database (Artist or Song)
+	private String type;
+	
 	/**
 	 * Stores a name and its corresponding graph node.
 	 */
@@ -46,10 +49,11 @@ public class Hash
 	    }
 	}
 	
-	public Hash(int size)
+	public Hash(int size, String type)
     {
 		table = new HashEntry[size];
 	    count = 0;
+	    this.type = type;
     }
 	
     public static int h(String s, int length)
@@ -144,11 +148,14 @@ public class Hash
          */
         private void resize()
         {
-            // Save the old hash table
+        	// Save the old hash table
             HashEntry[] oldTable = table;
 
             // Create a table with twice the previous capacity
             table = new HashEntry[oldTable.length * 2];
+
+            // Print the expansion message
+            System.out.println(type + " hash table size doubled.");
 
             // Reset the number of active records
             count = 0;
