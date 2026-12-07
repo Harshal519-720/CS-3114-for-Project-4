@@ -15,7 +15,9 @@ public class GraphProjectTest
     // ----------------------------------------------------------
     /**
      * Read contents of a file into a string
-     * @param path File name
+     * 
+     * @param path
+     *            File name
      * @return the string
      * @throws IOException
      */
@@ -37,7 +39,8 @@ public class GraphProjectTest
 
 
     /**
-     * Example 1: This method is simply to get code coverage of the class declaration.
+     * Example 1: This method is simply to get code coverage of the class
+     * declaration.
      */
     public void testQInit()
     {
@@ -47,33 +50,31 @@ public class GraphProjectTest
 
 
     /**
-     * Example 2: This method runs on a command sample IO file
-     * You will write similar test cases 
-     * using different text files
+     * Example 2: This method runs on a command sample IO file You will write
+     * similar test cases using different text files
      *
      * @throws Exception
      */
     public void testSampleIO()
         throws Exception
     {
-        // Setting up all the parameters 
+        // Setting up all the parameters
         String[] args = new String[2];
         args[0] = "10";
-        args[1] = "SampleIO/P4s_sampleInput.txt";
-        
+        args[1] = "SampleIO/P4_sampleInput.txt";
+
         // Invoke main method of our Graph Project
         GraphProject.main(args);
-        
+
         // Actual output from your System console
         String actualOutput = systemOut().getHistory();
-        
+
         // Expected output from file
         String expectedOutput = readFile("SampleIO/P4_sampleOutput.txt");
-        
+
         // Compare the two outputs
-        // TODO: uncomment the following line
         // once you have implemented your project
-//        assertFuzzyEquals(expectedOutput, actualOutput);
-      
+        assertFuzzyEquals(expectedOutput, actualOutput);
+
     }
 }
